@@ -1,0 +1,1 @@
+Backstopjs visual regression maintenance docs
