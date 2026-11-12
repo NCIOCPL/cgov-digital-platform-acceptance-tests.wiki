@@ -171,7 +171,7 @@ Put reusable steps in `common/` only when their wording and behavior apply acros
 
 ### CMS setup, state, and cleanup
 
-The CMS suite includes `$ACreationOfTestResources.feature` to create reusable resources and `WYSIWYG/$ZCleanUpTestContent.feature` to remove shared test content. Other features also create and remove their own content. Preserve setup and cleanup dependencies when renaming files, selecting individual features, or splitting runs.
+The CMS suite includes `$ACreationOfTestResources.feature` to create reusable resources ( runs first)  and `WYSIWYG/$ZCleanUpTestContent.feature` to remove shared test content (runs last). If ACreationOfTestResources fails every CMS test will fail as well. When you run an individual cms test feature locally, make sure to run ACreationOfTestResources first. Other features also create and remove their own content. Preserve setup and cleanup dependencies when renaming files, selecting individual features, or splitting runs. 
 
 `randomStr` is generated as a five-character suffix when the Cypress configuration loads and is used in test content names and paths. A new run gets a new suffix, so cleanup in a later run may not find content left by an interrupted run. Inspect leftover test content after failures.
 
