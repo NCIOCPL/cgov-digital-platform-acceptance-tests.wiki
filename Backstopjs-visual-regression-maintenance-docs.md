@@ -17,35 +17,35 @@ example _backstop_default_NCIDS_home_page_eng__0_bodyhas-translated-content_1_de
 
 3.scenarios
 the directory for test scenarios. 
-{
-        label: 'description of the test: in this case it would be focus on calendar link',
-        testPath: '/about-cancer/coping/nci-workshop-event',
-        focusSelector: 'a[href*="icalendar"]', -css locator of an element you need the focus on 
-        selectors: [ 'main#main-content'], - css locator of an area to capture snapshot of - if you don't specify, backstop will capture the entire page.
-        postInteractionWait: 1000, - param to pause after an action performed on the page ( most commonly after click) 
-        viewports: [
-            {
-                label: 'desktop',
-                width: 1025,
-                height: 600,
-            },
-{
-                label: 'tablet',
-                width: 650,
-                height: 900,
-            },
-        ], - if you don't provide specific viewports it will default to all three ( it will create three images for each respective breakpoint) 
-    },
-chainedActionSelectors: [
-            {
-                action: 'click',
-                selector: '.cgdp-related-resources.list h2',
-            },
-            {
-                action: 'hover',
-                selector: '.cgdp-related-resources.list a',
-            },
-        ], - example of custom command usage
+`{`
+        `label: 'description of the test: in this case it would be focus on calendar link',`
+        `testPath: '/about-cancer/coping/nci-workshop-event',`
+        `focusSelector: 'a[href*="icalendar"]', -css locator of an element you need the focus on `
+        `selectors: [ 'main#main-content'], - css locator of an area to capture snapshot of - if you don't specify, backstop will capture the entire page.`
+        `postInteractionWait: 1000, - param to pause after an action performed on the page ( most commonly after click) `
+        `viewports: [`
+            `{`
+                `label: 'desktop',`
+                `width: 1025,`
+                `height: 600,`
+            `},`
+`{`
+                `label: 'tablet',`
+                `width: 650,`
+                `height: 900,`
+            `},`
+        `], - if you don't provide specific viewports it will default to all three ( it will create three images for each respective breakpoint) `
+    `},`
+`chainedActionSelectors: [`
+            `{`
+                `action: 'click',`
+                `selector: '.cgdp-related-resources.list h2',`
+            `},`
+            `{`
+                `action: 'hover',`
+                `selector: '.cgdp-related-resources.list a',`
+            `},`
+        `], - example of custom command usage`
 
 Once you run backstop test it will generate html-report and test folder that are not tracked and not committed to the repo. The overall test setup is following the official guide.
 
@@ -57,31 +57,31 @@ testBaseUrl = the test environment
 
 ACSF sometimes renders elements slightly different from the lower environment, so isACSF flag was created for scenario to specify that it needs to use ACSF specific reference image ( see reference part above).
 
-const scenariosExpanded - default scenario global configs
-		label: scenario.specific && isACSF ? scenario.label + '_acsf' : scenario.label,
-		removeSelectors: scenario.enableBackToTop ? ['button[class="usa-button usa-button--slider-button usa-button--nci-icon"]'] : ['div[class*="usa-footer__nci-return-to-top"]','button[class="usa-button usa-button--slider-button usa-button--nci-icon"]'], - provide locators of elements to hide from snapshot
-	}));
-	return [...ac, ...cleanedScenarios];
-}, []);
+`const scenariosExpanded - default scenario global configs`
+		`label: scenario.specific && isACSF ? scenario.label + '_acsf' : scenario.label,`
+		`removeSelectors: scenario.enableBackToTop ? ['button[class="usa-button usa-button--slider-button usa-button--nci-icon"]'] : ['div[class*="usa-footer__nci-return-to-top"]','button[class="usa-button usa-button--slider-button usa-button--nci-icon"]'], - provide locators of elements to hide from snapshot`
+	`}));`
+	`return [...ac, ...cleanedScenarios];`
+`}, []);`
 
-module.exports = {
-	viewports: [ (default breakpoint sizes, applies to all scenarios) 
-		{
-			label: 'desktop',
-			width: 1025,
-			height: 600,
-		},
-		{
-			label: 'mobile',
-			width: 320,
-			height: 800,
-		},
-		{
-			label: 'tablet',
-			width: 650,
-			height: 900,
-		},
-	]
+`module.exports = {`
+	`viewports: [ (default breakpoint sizes, applies to all scenarios) `
+		`{`
+			`label: 'desktop',`
+			`width: 1025,`
+			`height: 600,`
+		`},`
+		`{`
+			`label: 'mobile',`
+			`width: 320,`
+			`height: 800,`
+		`},`
+		`{`
+			`label: 'tablet',`
+			`width: 650,`
+			`height: 900,`
+		`},`
+	`]`
 	
 
 
