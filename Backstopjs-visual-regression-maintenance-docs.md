@@ -9,7 +9,7 @@ We chose playwright to run our tests.
 
 2.reference
 the reference images which tests compare against ( the gold standard, expected visual state). When you run generate refererence script it will create snapshots from your base env pages and will name images in the specific way - it appends scenario info as follows
-example _backstop_default_NCIDS_home_page_eng__0_bodyhas-translated-content_1_desktop_ : NCIDS_home_page_eng - label, bodyhas-translated-content - passed selector to of area to capture, _desktop_ - breakpoint. If you need to have a different ref image for ACSF environment, you append _acsf manually to the file name, e.g. _backstop_default_NCIDS_home_page_eng_**acsf**_0_bodyhas-translated-content_1_desktop
+example _backstop_default_NCIDS_home_page_eng__0_bodyhas-translated-content_1_desktop_ : NCIDS_home_page_eng - label, bodyhas-translated-content - passed selector to of area to capture, _desktop_ - breakpoint. If you need to have a different ref image for ACSF environment, you append _acsf manually to the file name, e.g. _backstop_default_NCIDS_home_page_eng__**acsf**_0_bodyhas-translated-content_1_desktop
 
 3.scenarios
 the directory for test scenarios.
