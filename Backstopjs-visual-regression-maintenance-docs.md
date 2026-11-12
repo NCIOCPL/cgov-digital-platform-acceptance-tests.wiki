@@ -1,6 +1,10 @@
 Backstopjs visual regression maintenance docs - https://github.com/garris/backstopjs you should familiarize yourself with official documentation first before proceeding.
 
-Tests live in backstop_data folder. There are 3 tracked subfolders:
+commands  : 
+- npm run backstop:reference - capture the gold standard snapshots
+- npm run backstop:test - to run tests
+
+### Tests live in backstop_data folder. There are 3 tracked subfolders:
 1.engine_scripts 
 We chose playwright to run our tests. 
 - playwright subfolder contains helper functions to customize interactions with the elements. We support click,key down, hover, scroll and focus. We also have a custom function to chain interactions ( e.g. when you need to first click on the element and then focus ( example: expand accordion and then click on element, (click->click) or expand and focus))
@@ -12,11 +16,40 @@ the reference images which tests compare against ( the gold standard, expected v
 example _backstop_default_NCIDS_home_page_eng__0_bodyhas-translated-content_1_desktop_ : NCIDS_home_page_eng - label, bodyhas-translated-content - passed selector to of area to capture, _desktop_ - breakpoint. If you need to have a different ref image for ACSF environment, you append _acsf manually to the file name, e.g. _backstop_default_NCIDS_home_page_eng_acsf_0_bodyhas-translated-content_1_desktop
 
 3.scenarios
-the directory for test scenarios.
+the directory for test scenarios. 
+{
+        label: 'description of the test: in this case it would be focus on calendar link',
+        testPath: '/about-cancer/coping/nci-workshop-event',
+        focusSelector: 'a[href*="icalendar"]', -css locator of an element you need the focus on 
+        selectors: [ 'main#main-content'], - css locator of an area to capture snapshot of - if you don't specify, backstop will capture the entire page.
+        postInteractionWait: 1000, - param to pause after an action performed on the page ( most commonly after click) 
+        viewports: [
+            {
+                label: 'desktop',
+                width: 1025,
+                height: 600,
+            },
+{
+                label: 'tablet',
+                width: 650,
+                height: 900,
+            },
+        ], - if you don't provide specific viewports it will default to all three ( it will create three images for each respective breakpoint) 
+    },
+chainedActionSelectors: [
+            {
+                action: 'click',
+                selector: '.cgdp-related-resources.list h2',
+            },
+            {
+                action: 'hover',
+                selector: '.cgdp-related-resources.list a',
+            },
+        ], - example of custom command usage
 
 Once you run backstop test it will generate html-report and test folder that are not tracked and not committed to the repo. The overall test setup is following the official guide.
 
-The global config is managed in backstop.config.js file at the root of the repo.
+### The global config is managed in backstop.config.js file at the root of the repo.
 
 refBaseUrl = the environment from which you capture reference images ( typically dev-ac or prod, but can be any that you need to compare to)
 
@@ -24,25 +57,15 @@ testBaseUrl = the test environment
 
 ACSF sometimes renders elements slightly different from the lower environment, so isACSF flag was created for scenario to specify that it needs to use ACSF specific reference image ( see reference part above).
 
-const scenariosExpanded = scenarioFiles.reduce((ac, scenarioFile) => {
-	const scenarios = require(pathUtil.resolve(__dirname, scenarioFile));
-	const cleanedScenarios = scenarios.map((scenario) => ({
-		...scenario,
-		url: scenario.prodPath? `${args.testBaseUrl.replace('/automation-installed','')}${scenario.testPath}` : `${args.testBaseUrl}${scenario.testPath}`,
-		referenceUrl: `${args.refBaseUrl}${scenario.testPath}`,
-		delay: 2000,
+const scenariosExpanded - default scenario global configs
 		label: scenario.specific && isACSF ? scenario.label + '_acsf' : scenario.label,
-		removeSelectors: scenario.enableBackToTop ? ['button[class="usa-button usa-button--slider-button usa-button--nci-icon"]'] : ['div[class*="usa-footer__nci-return-to-top"]','button[class="usa-button usa-button--slider-button usa-button--nci-icon"]'],
-		cookiePath:'backstop_data/engine_scripts/cookies.json',
-		misMatchThreshold: scenario.misMatchThreshold? scenario.misMatchThreshold : 0.1,
-		selectors: ['div[class="desktop:grid-col-9"]'],
+		removeSelectors: scenario.enableBackToTop ? ['button[class="usa-button usa-button--slider-button usa-button--nci-icon"]'] : ['div[class*="usa-footer__nci-return-to-top"]','button[class="usa-button usa-button--slider-button usa-button--nci-icon"]'], - provide locators of elements to hide from snapshot
 	}));
 	return [...ac, ...cleanedScenarios];
 }, []);
 
 module.exports = {
-	id: 'backstop_default',
-	viewports: [
+	viewports: [ (default breakpoint sizes, applies to all scenarios) 
 		{
 			label: 'desktop',
 			width: 1025,
@@ -58,31 +81,8 @@ module.exports = {
 			width: 650,
 			height: 900,
 		},
-	],
-	scenarios: [...scenariosExpanded],
-	onBeforeScript: "playwright/onBefore.js",
-	onReadyScript: "playwright/onReady.js",
-	paths: {
-		bitmaps_reference: 'backstop_data/reference',
-		bitmaps_test: 'backstop_data/test',
-		engine_scripts: 'backstop_data/engine_scripts/',
-		html_report: 'backstop_data/html-report',
-		ci_report: 'backstop_data/ci-report',
-	},
-	report: ['browser'],
-	engine: 'playwright',
-	engineOptions: {
-		browser: 'chromium',
-		args: ['--no-sandbox', '--disable-setuid-sandbox'],
-	},
-	asyncCaptureLimit: 2,
-	asyncCompareLimit: 20,
-	debug: false,
-	debugWindow: false,
-	resembleOutputOptions: {
-		usePreciseMatching: true,
-	}
-};
+	]
+	
 
 
 
